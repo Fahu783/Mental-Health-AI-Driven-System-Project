@@ -83,34 +83,21 @@ Ultimately, the goal is to provide users with meaningful, data-driven suggestion
    myenv\Scripts\activate     # For Windows
    ```
 
-3. Install dependencies:
+3. Install the API dependencies and start the website:
    ```bash
+   cd APIService
    pip install -r requirements.txt
+   python app.py
    ```
 
-4. Run the Flask app:
-   ```bash
-   flask run
-   ```
+4. Open **http://127.0.0.1:5000** in your browser. The website is served by Flask; a separate frontend install is not needed.
 
----
+The check-in model works without an API key. To enable AI-generated responses, create `APIService/.env` with your OpenAI API key:
 
-### **Frontend Setup**
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
+```env
+OPENAI_API_KEY=your-key
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+The chat uses `gpt-4o-mini` by default. To use a model available to your account, optionally set `OPENAI_MODEL` in the same `.env` file. Restart the Flask app after changing environment settings. Never commit your API key.
 
-3. Start the development server:
-   ```bash
-   npm start
-   ```
-
----
-
-You are now ready to use the backend and frontend services!
+This project is experimental and does not provide medical advice or diagnosis.
